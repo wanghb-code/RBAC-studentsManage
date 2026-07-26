@@ -21,16 +21,16 @@ export interface userInfoResponseData{
 }
 //
 export interface userInfoData{
-    _id:string
-    username:string
-    name:string
-    password:string
-    phone:string
-    role_id:string
-    create_time:number
-    token:string
-    __v:number
-    role:userRoleData
+    _id?:string
+    username?:string
+    name?:string
+    password?:string
+    phone?:string
+    role_id?:string
+    create_time?:number
+    token?:string
+    __v?:number
+    role?:userRoleData
 }
 //
 export interface userRoleData{
@@ -41,4 +41,15 @@ export interface userRoleData{
     __v?:number,
     auth_name?:string,
     auth_time?:number
+}
+//
+export interface pwdData{
+    userId:string
+    password:string
+}
+//
+export interface checkPwdResponseData{
+    status:number,
+    data?:userInfoData,
+    msg?:string
 }

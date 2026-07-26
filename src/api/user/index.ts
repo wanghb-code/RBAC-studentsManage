@@ -1,6 +1,6 @@
 import request from "@/utils/request";
 //
-import type {loginFormData,loginResponseData,userInfoResponseData  } from "./type";
+import type {checkPwdResponseData, loginFormData,loginResponseData,userInfoResponseData,pwdData  } from "./type";
 //
 //@ts-ignore
 enum API{
@@ -14,3 +14,7 @@ export const reqLogin = (data:loginFormData)=>request.post<any,loginResponseData
 export const reqUserInfo = ()=>request.get<any,userInfoResponseData>(API.USERINFO_URL)
 //退出登录
 export const reqLogout = ()=>request.post<any,any>(API.LOGOT_URL)
+//
+export const reqCheckPwd = (data:pwdData)=>request.post<any,checkPwdResponseData>("/manage/user/pwd",data)
+//
+export const reqUpdatePwd = (data:pwdData)=>request.put<any,checkPwdResponseData>("/manage/user/pwd",data)
