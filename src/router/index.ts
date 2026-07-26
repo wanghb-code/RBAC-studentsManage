@@ -12,7 +12,45 @@ let router= createRouter({
        {
             path:"/",
             name:'layout',
-            component:()=>import("@/views/layout/index.vue")
+            component:()=>import("@/views/layout/index.vue"),
+            redirect:'/home',
+            children:[
+                {
+                    path:'/home',
+                    component:()=>import("@/views/home/Home.vue"),
+                    meta:{title:'首页'}
+                },
+                {
+                    path:'/user',
+                    component:()=>import("@/views/user/User.vue"),
+                    meta:{title:'用户管理'}
+                },
+                {
+                    path:'/role',
+                    component:()=>import("@/views/role/Role.vue"),
+                    meta:{title:'角色管理'}
+                },
+                {
+                    path:'/school',
+                    component:()=>import("@/views/students/School.vue"),
+                    meta:{title:'学校管理'}
+                },
+                {
+                    path:'/majors',
+                    component:()=>import("@/views/students/Major.vue"),
+                    meta:{title:'专业管理'}
+                },
+                {
+                    path:'/class',
+                    component:()=>import("@/views/students/Class.vue"),
+                    meta:{title:'班级管理'}
+                },
+                {
+                    path:'/student',
+                    component:()=>import("@/views/students/Student.vue"),
+                    meta:{title:'学生管理'}
+                }
+            ]
         },
         {
             path:"/404",

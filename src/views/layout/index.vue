@@ -38,6 +38,6 @@ import AppMain from "@/components/AppMain/index.vue";
         right: 0;
         bottom: 0;
         overflow-y: auto;
-        background-color: skyblue;
+        background-color: #fff;
     }
 </style>
