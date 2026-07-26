@@ -26,13 +26,13 @@ const useStore = useUserStore()
 const hashAuth = (item: MenuData)=>{
     // 
     const {index, isPublic} = item;
-    const menus = useStore.user.role.menus;
+    const menus = useStore.user.role?.menus;
     //
     const username = useStore.user.username;
-    if (username == "admin" || isPublic || menus.indexOf(index) != -1 ) {
+    if (username == "admin" || isPublic || menus?.indexOf(index) != -1 ) {
         return true
     }else if(item.children){
-        return !!item.children.find(child=>menus.indexOf(child.index) !=-1)
+        return !!item.children.find(child=>menus?.indexOf(child.index) !=-1)
     }else{
         return false
     }

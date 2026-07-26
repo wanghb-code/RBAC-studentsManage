@@ -25,6 +25,10 @@ const useUserStore = defineStore('User',{
             }else{
                 return Promise.reject(new Error(result.msg))
             }   
+        },
+        removeUser(){
+            this.user = {}
+            localStorage.removeItem('b0458-vue3-user')
         }
     }
 }) 
