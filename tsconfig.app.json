@@ -14,7 +14,6 @@
     "paths": { //路径映射，相对于baseUrl
       "@/*": ["src/*"] 
     },
-    
     "ignoreDeprecations": "6.0"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
