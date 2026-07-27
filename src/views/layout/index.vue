@@ -38,6 +38,7 @@ import AppMain from "@/components/AppMain/index.vue";
         right: 0;
         bottom: 0;
         overflow-y: auto;
+        padding: 20px;
         background-color: #fff;
     }
 </style>
