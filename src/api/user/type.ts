@@ -21,7 +21,7 @@ export interface userInfoResponseData{
 }
 //
 export interface userInfoData{
-    _id?:string
+    _id?:string | null
     username?:string
     name?:string
     password?:string
@@ -52,4 +52,27 @@ export interface checkPwdResponseData{
     status:number,
     data?:userInfoData,
     msg?:string
+}
+//获取用户列表携带参数类型
+export interface userListFormData{
+    page:number,
+    size:number
+}
+//
+export interface userAllResponseData{
+    status:number,
+    data?:userInfoData[],
+    msg?:string
+}
+//
+export interface userListResponseData{
+    status:number,
+    data?:userListData,
+    msg?:string
+}
+//
+export interface userListData{
+    data:userInfoData[],
+    roles:[],
+    total:number
 }

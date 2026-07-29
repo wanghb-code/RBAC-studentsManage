@@ -1,5 +1,5 @@
-import { reqLogin } from "@/api/user";
-import type {userInfoData,loginFormData, loginResponseData} from "@/api/user/type";
+import { reqLogin, reqUserAll, reqUserList } from "@/api/user";
+import type {userInfoData,loginFormData, loginResponseData, userAllResponseData, userListData, userListFormData, userListResponseData} from "@/api/user/type";
 import { defineStore } from "pinia";
 import type { UserState } from "./types/types";
 
@@ -7,7 +7,8 @@ import type { UserState } from "./types/types";
 const useUserStore = defineStore('User',{
     state:():UserState=>{
         return{
-            user:JSON.parse(localStorage.getItem('b0458-vue3-user') || "{}")
+            user:JSON.parse(localStorage.getItem('b0458-vue3-user') || "{}"),
+            users:[]
         }
     },
     actions:{
@@ -29,7 +30,27 @@ const useUserStore = defineStore('User',{
         removeUser(){
             this.user = {}
             localStorage.removeItem('b0458-vue3-user')
-        }
+        },
+        //
+        async getUserAll(){
+            const result:userAllResponseData = await reqUserAll()
+            if(result.status == 0){
+                this.users = result.data as userInfoData[]
+                return 'OK'
+            }else{
+                return Promise.reject(new Error(result.msg))
+            }
+        },
+        //
+        async getUserList(data:userListFormData){
+            const result:userListResponseData = await reqUserList(data)
+            if(result.status == 0){
+                this.users = result.data?.data as userInfoData[]
+                return result.data
+            }else{
+                return Promise.reject(new Error(result.msg))
+            }
+        },
     }
 }) 
 export default useUserStore

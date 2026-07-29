@@ -34,7 +34,7 @@ const ruleForm = reactive({
     username: '',
     password: ''
 })
-
+//自定义校验规则，出来账号的校验
 const validateUserName = (rule: any, value: any, callback: any) => {
     value = value.trim()
     const length = value.lengrh;
