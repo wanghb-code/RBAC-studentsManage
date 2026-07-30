@@ -1,6 +1,6 @@
 import request from "@/utils/request";
 //
-import type {checkPwdResponseData, loginFormData,loginResponseData,userInfoResponseData,pwdData, userAllResponseData, userListFormData, userListResponseData  } from "./type";
+import type {checkPwdResponseData, loginFormData,loginResponseData,userInfoResponseData,pwdData, userAllResponseData, userListFormData, userListResponseData, userInfoData  } from "./type";
 //
 //@ts-ignore
 enum API{
@@ -22,3 +22,11 @@ export const reqUpdatePwd = (data:pwdData)=>request.put<any,checkPwdResponseData
 export const reqUserAll = ()=>request.get<any,userAllResponseData>("/manage/user/all")
 //获取用户列表(分页)
 export const reqUserList = (data:userListFormData)=>request.post<any,userListResponseData>("/manage/user/list",data)
+//添加用户
+export const reqUserAdd = (data:userInfoData)=>request.post<any,loginResponseData>("/manage/user/add",data)
+//根据id获取用户信息
+export const reqGetuser = (_id:string)=>request.get<any,userInfoResponseData>(`/manage/user/find?_id=${_id}`)
+//修改用户信息
+export const reqUpdateuser = (data:userInfoData)=>request.post<any,loginResponseData>('/manage/user/update',data)
+//删除用户信息
+export const reqdeleteuser = (userId:string)=>request.post<any,loginResponseData>('/manage/user/delete',{userId})

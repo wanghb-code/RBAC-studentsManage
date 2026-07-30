@@ -1,4 +1,6 @@
+import type { majorInfoData } from "@/api/major/type";
 import type { roleInfoData } from "@/api/role/type";
+import type { schoolInfoData } from "@/api/school/type";
 import type { userInfoData } from "@/api/user/type";
 //用户小仓库中state数据类型
 export interface UserState{
@@ -9,4 +11,12 @@ export interface UserState{
 //角色小仓库
 export interface RoleState{
     roles:roleInfoData[]
+}
+//学校小仓库
+export interface SchoolState{
+    schools:schoolInfoData[]
+}
+//专业小仓库
+export interface MajorState{
+    majors:majorInfoData[]
 }
