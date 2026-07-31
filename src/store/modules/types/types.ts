@@ -1,3 +1,4 @@
+import type { classInfoData } from "@/api/class/type";
 import type { majorInfoData } from "@/api/major/type";
 import type { roleInfoData } from "@/api/role/type";
 import type { schoolInfoData } from "@/api/school/type";
@@ -19,4 +20,8 @@ export interface SchoolState{
 //专业小仓库
 export interface MajorState{
     majors:majorInfoData[]
+}
+//班级小仓库
+export interface ClassState{
+    classes:classInfoData[]
 }
