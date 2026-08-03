@@ -2,6 +2,7 @@
 export interface schoolInfoData{
     _id?:string | null,
     schoolname?:string,
+    value?:string
     _v?:number
     total?:number
 }

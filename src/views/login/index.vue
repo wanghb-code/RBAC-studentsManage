@@ -65,7 +65,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
     if (!formEl) return
     await formEl.validate(async(valid, fields) => {
         if (valid) {
-            try{
+           
                 await userStore.userLogin(ruleForm);
                 ElNotification({
                     title:'success',
@@ -74,14 +74,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                 });
                 //
                 $router.replace("/")
-            }catch(error){
-                 ElNotification({
-                    title:'警告',
-                    message:(error as Error).message,
-                    type:'error',
-                });
-                //
-            }
+            
         } else {
             console.log('error submit!', fields)
         }

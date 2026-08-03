@@ -49,6 +49,11 @@ let router= createRouter({
                     path:'/student',
                     component:()=>import("@/views/students/Student.vue"),
                     meta:{title:'学生管理'}
+                },
+                {
+                    path:'/student/update/:_id',//:_id 路由占位符，相当于路由中的变量
+                    component:()=>import("@/views/students/components/updateStudents.vue"),
+                    meta:{title:'添加/编辑学生'}
                 }
             ]
         },

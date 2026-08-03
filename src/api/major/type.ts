@@ -2,6 +2,7 @@
 export interface majorInfoData {
     majorname?: string,
     _id?: string | null,
+    value?:string
     _v?: number,
     total?:number
 }
