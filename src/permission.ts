@@ -6,23 +6,29 @@ import pinia from "./store";
 import useUserStore from "./store/modules/user";
 const userStore = useUserStore(pinia)
 //to ,from , next
-router.beforeEach((to,_from,next)=>{
+router.beforeEach((to,_from)=>{
     //
     const user = userStore.user;
+    const userMenus = user.role?.menus;
     if(user && user._id){
         //
         if(to.path == '/login'){
-            next({path:'/'})
+            return{path:'/'}
         }else{
-            //没有next()直接卡死页面不加载，也不跳转
-            next()
+            //非登陆页面
+            //判断将要前往的路由地址，是否在用户的权限列表中不存在
+            if(user.username !="admin"&& to.path !="/home" && !to.path.includes("/student/update") &&userMenus?.indexOf(to.path) == -1){
+                return "/";
+            }
+            //如果存在就正常前往页面
+            return 
         }
     }else{
         //没有登录过
         if(to.path == '/login'){
-            next()
+            return 
         }else{
-            next({path:'/login'})
+            return {path:'/login'}
         }
     }
 })
