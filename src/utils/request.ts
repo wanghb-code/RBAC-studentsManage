@@ -94,7 +94,7 @@ request.interceptors.request.use((config) => {
 request.interceptors.response.use(
     (response) => {
         loading.close()
-        console.log('响应拦截器', response);
+        
         if (response.data.status != 0) {
             ElNotification({
                 title: 'Error',
